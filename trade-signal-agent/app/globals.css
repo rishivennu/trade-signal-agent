@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #060A0F;
+  --surface: #0D1421;
+  --border: #1A2535;
+  --accent: #00FF94;
+  --red: #FF3D5A;
+  --yellow: #FFD700;
+  --blue: #00BFFF;
+}
+
+body {
+  background: var(--bg);
+  color: #E2E8F0;
+  font-family: 'JetBrains Mono', monospace;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.scanline {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(transparent, rgba(0,255,148,0.08), transparent);
+  animation: scan 4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  0% { top: 0%; }
+  100% { top: 100%; }
+}
+
+.glow-green { box-shadow: 0 0 20px rgba(0,255,148,0.15), 0 0 40px rgba(0,255,148,0.05); }
+.glow-red { box-shadow: 0 0 20px rgba(255,61,90,0.15), 0 0 40px rgba(255,61,90,0.05); }
+.glow-yellow { box-shadow: 0 0 20px rgba(255,215,0,0.15); }
+
+.signal-buy {
+  background: linear-gradient(135deg, rgba(0,255,148,0.1), rgba(0,255,148,0.03));
+  border: 1px solid rgba(0,255,148,0.3);
+}
+.signal-sell {
+  background: linear-gradient(135deg, rgba(255,61,90,0.1), rgba(255,61,90,0.03));
+  border: 1px solid rgba(255,61,90,0.3);
+}
+.signal-hold {
+  background: linear-gradient(135deg, rgba(255,215,0,0.08), rgba(255,215,0,0.02));
+  border: 1px solid rgba(255,215,0,0.25);
+}
+
+.ticker-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.terminal-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #64748B;
+  line-height: 1.6;
+}
+
+.confidence-bar {
+  height: 3px;
+  border-radius: 2px;
+  transition: width 1s ease-out;
+}
+
+.loading-dots::after {
+  content: '...';
+  animation: dots 1.5s steps(4, end) infinite;
+}
+@keyframes dots {
+  0%, 20% { content: '.'; }
+  40% { content: '..'; }
+  60%, 100% { content: '...'; }
+}
